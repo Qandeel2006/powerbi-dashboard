@@ -1,0 +1,1555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SalesIQ | Sales Analytics Dashboard</title>
+
+    <meta
+        name="description"
+        content="SalesIQ — an interactive sales analytics dashboard analyzing sales, products, branches, customers and business performance."
+    >
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-logo">S</div>
+
+            <div>
+                <strong>SalesIQ</strong>
+                <span>Analytics</span>
+            </div>
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+            <p class="nav-label">MAIN</p>
+
+            <button class="nav-item active" type="button" data-section="overview">
+                <span class="nav-icon">⌂</span>
+                <span>Overview</span>
+            </button>
+
+            <button class="nav-item" type="button" data-section="trends">
+                <span class="nav-icon">⌁</span>
+                <span>Sales Trends</span>
+            </button>
+
+            <button class="nav-item" type="button" data-section="products">
+                <span class="nav-icon">▦</span>
+                <span>Products</span>
+            </button>
+
+            <button class="nav-item" type="button" data-section="branches">
+                <span class="nav-icon">⌖</span>
+                <span>Branches</span>
+            </button>
+
+            <button class="nav-item" type="button" data-section="customers">
+                <span class="nav-icon">♙</span>
+                <span>Customers</span>
+            </button>
+
+
+            <p class="nav-label">ANALYSIS</p>
+
+            <button class="nav-item" type="button" data-section="profitability">
+                <span class="nav-icon">◆</span>
+                <span>Profitability</span>
+            </button>
+
+            <button class="nav-item" type="button" data-section="insights">
+                <span class="nav-icon">✦</span>
+                <span>Insights</span>
+            </button>
+
+            <button class="nav-item" type="button" data-section="story">
+                <span class="nav-icon">▤</span>
+                <span>Business Story</span>
+            </button>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <a
+                class="sidebar-link"
+                href="https://app.powerbi.com/"
+                target="_blank"
+            >
+                <span>↗</span>
+                Open Power BI
+            </a>
+
+            <div class="profile-small">
+
+                <div class="avatar">Q</div>
+
+                <div>
+                    <strong>Qandeel</strong>
+                    <small>Data Analyst</small>
+                </div>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =====================================================
+         MAIN
+    ====================================================== -->
+
+    <main class="main-content">
+
+
+        <!-- =================================================
+             TOPBAR
+        ================================================== -->
+
+        <header class="topbar">
+
+            <div class="mobile-brand">
+                <div class="brand-logo">S</div>
+                <strong>SalesIQ</strong>
+            </div>
+
+
+            <div class="search-box">
+
+                <span>⌕</span>
+
+                <input
+                    id="searchInput"
+                    type="text"
+                    placeholder="Search dashboard..."
+                >
+
+            </div>
+
+
+            <div class="top-actions">
+
+                <button
+                    class="top-button"
+                    id="themeButton"
+                    type="button"
+                    title="Toggle theme"
+                >
+                    ☼
+                </button>
+
+                <button
+                    class="top-button"
+                    id="notificationButton"
+                    type="button"
+                    title="Notifications"
+                >
+                    ♧
+                </button>
+
+                <div class="top-profile">
+
+                    <div class="avatar">Q</div>
+
+                    <div class="top-profile-text">
+                        <strong>Qandeel</strong>
+                        <span>Data Analyst</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- =================================================
+             DASHBOARD CONTENT
+        ================================================== -->
+
+        <div class="dashboard">
+
+
+            <!-- =================================================
+                 OVERVIEW
+            ================================================== -->
+
+            <section
+                class="page-section active-section"
+                id="overview"
+            >
+
+                <div class="page-heading">
+
+                    <div>
+
+                        <span class="eyebrow">
+                            SALES ANALYTICS
+                        </span>
+
+                        <h1>Sales Performance</h1>
+
+                        <p>
+                            Monitor revenue, products, branches
+                            and customer trends.
+                        </p>
+
+                    </div>
+
+
+                    <div class="period-badge">
+                        <span>●</span>
+                        January — March 2019
+                    </div>
+
+                </div>
+
+
+                <!-- KPI CARDS -->
+
+                <div class="kpi-grid">
+
+
+                    <div class="kpi-card">
+
+                        <div class="kpi-header">
+                            <span>Total Sales</span>
+                            <div class="kpi-icon">↗</div>
+                        </div>
+
+                        <h2>$322,966.75</h2>
+
+                        <span class="kpi-note">
+                            Overall sales
+                        </span>
+
+                    </div>
+
+
+                    <div class="kpi-card">
+
+                        <div class="kpi-header">
+                            <span>Orders</span>
+                            <div class="kpi-icon">▤</div>
+                        </div>
+
+                        <h2>1,000</h2>
+
+                        <span class="kpi-note">
+                            Total transactions
+                        </span>
+
+                    </div>
+
+
+                    <div class="kpi-card">
+
+                        <div class="kpi-header">
+                            <span>Units Sold</span>
+                            <div class="kpi-icon">▦</div>
+                        </div>
+
+                        <h2>5,510</h2>
+
+                        <span class="kpi-note">
+                            Products sold
+                        </span>
+
+                    </div>
+
+
+                    <div class="kpi-card">
+
+                        <div class="kpi-header">
+                            <span>Gross Income</span>
+                            <div class="kpi-icon">◆</div>
+                        </div>
+
+                        <h2>$15,379.37</h2>
+
+                        <span class="kpi-note">
+                            Recorded gross income
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- MAIN CHART -->
+
+                <div class="dashboard-grid main-chart-grid">
+
+                    <div class="card chart-card large-chart">
+
+                        <div class="card-header">
+
+                            <div>
+                                <h3>Sales Performance</h3>
+
+                                <p>
+                                    Monthly sales across the analysis period
+                                </p>
+                            </div>
+
+                            <span class="chart-tag">
+                                Monthly
+                            </span>
+
+                        </div>
+
+                        <div class="chart-wrapper">
+                            <canvas id="salesChart"></canvas>
+                        </div>
+
+                    </div>
+
+
+                    <!-- RATING -->
+
+                    <div class="card rating-card">
+
+                        <div class="card-header">
+
+                            <div>
+                                <h3>Customer Rating</h3>
+
+                                <p>Overall experience</p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="rating-number">
+
+                            <strong>6.97</strong>
+
+                            <span>/10</span>
+
+                        </div>
+
+
+                        <div class="rating-track">
+                            <div class="rating-progress"></div>
+                        </div>
+
+
+                        <div class="rating-details">
+
+                            <div>
+                                <span>Jan</span>
+                                <strong>7.02</strong>
+                            </div>
+
+                            <div>
+                                <span>Feb</span>
+                                <strong>7.07</strong>
+                            </div>
+
+                            <div>
+                                <span>Mar</span>
+                                <strong>6.84</strong>
+                            </div>
+
+                        </div>
+
+
+                        <div class="mini-warning">
+                            <span>!</span>
+                            March had the lowest monthly rating.
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SECOND ROW -->
+
+                <div class="dashboard-grid two-columns">
+
+
+                    <div class="card">
+
+                        <div class="card-header">
+
+                            <div>
+                                <h3>Product Performance</h3>
+
+                                <p>Sales by product line</p>
+                            </div>
+
+                        </div>
+
+                        <div class="chart-wrapper small-chart">
+                            <canvas id="productChart"></canvas>
+                        </div>
+
+                    </div>
+
+
+                    <div class="card">
+
+                        <div class="card-header">
+
+                            <div>
+                                <h3>Branch Performance</h3>
+
+                                <p>Sales comparison</p>
+                            </div>
+
+                        </div>
+
+                        <div class="chart-wrapper small-chart">
+                            <canvas id="branchChart"></canvas>
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- BUSINESS INSIGHT -->
+
+                <div class="insight-banner">
+
+                    <div class="insight-symbol">
+                        ✦
+                    </div>
+
+                    <div>
+
+                        <span class="eyebrow">
+                            KEY BUSINESS INSIGHT
+                        </span>
+
+                        <h3>
+                            February was the main warning signal.
+                        </h3>
+
+                        <p>
+                            Sales fell 16.4% from January before
+                            recovering strongly in March. The decline
+                            was concentrated in specific branches and
+                            product lines rather than being universal.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 SALES TRENDS
+            ================================================== -->
+
+            <section
+                class="page-section"
+                id="trends"
+            >
+
+                <div class="page-heading">
+
+                    <div>
+                        <span class="eyebrow">ANALYTICS</span>
+
+                        <h1>Sales Trends</h1>
+
+                        <p>
+                            Understand how sales changed throughout
+                            the three-month period.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="dashboard-grid two-columns">
+
+
+                    <div class="card trend-highlight">
+
+                        <span class="metric-label">
+                            Strongest Month
+                        </span>
+
+                        <h2>January</h2>
+
+                        <strong>$116,291.87</strong>
+
+                        <p>
+                            January generated the highest sales and
+                            processed 352 orders.
+                        </p>
+
+                    </div>
+
+
+                    <div class="card trend-highlight warning-card">
+
+                        <span class="metric-label">
+                            Largest Decline
+                        </span>
+
+                        <h2>February</h2>
+
+                        <strong>-16.4%</strong>
+
+                        <p>
+                            Sales declined from January to February,
+                            mainly because transaction volume dropped.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="card full-chart-card">
+
+                    <div class="card-header">
+
+                        <div>
+                            <h3>Monthly Sales Trend</h3>
+                            <p>
+                                Sales, orders and units across the period
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="chart-wrapper tall-chart">
+                        <canvas id="trendChart"></canvas>
+                    </div>
+
+                </div>
+
+
+                <div class="card table-card">
+
+                    <div class="card-header">
+                        <div>
+                            <h3>Monthly Performance</h3>
+                            <p>Detailed monthly breakdown</p>
+                        </div>
+                    </div>
+
+
+                    <div class="table-container">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>Month</th>
+                                    <th>Sales</th>
+                                    <th>Orders</th>
+                                    <th>Units</th>
+                                    <th>Avg. Order</th>
+                                    <th>Rating</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                <tr>
+                                    <td><strong>January</strong></td>
+                                    <td>$116,291.87</td>
+                                    <td>352</td>
+                                    <td>1,965</td>
+                                    <td>$330.37</td>
+                                    <td>7.02</td>
+                                </tr>
+
+                                <tr>
+                                    <td><strong>February</strong></td>
+                                    <td>$97,219.37</td>
+                                    <td>303</td>
+                                    <td>1,654</td>
+                                    <td>$320.86</td>
+                                    <td>7.07</td>
+                                </tr>
+
+                                <tr>
+                                    <td><strong>March</strong></td>
+                                    <td>$109,455.51</td>
+                                    <td>345</td>
+                                    <td>1,891</td>
+                                    <td>$317.26</td>
+                                    <td>6.84</td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 PRODUCTS
+            ================================================== -->
+
+            <section
+                class="page-section"
+                id="products"
+            >
+
+                <div class="page-heading">
+
+                    <div>
+                        <span class="eyebrow">PORTFOLIO</span>
+
+                        <h1>Product Performance</h1>
+
+                        <p>
+                            Identify the product lines carrying the business.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="card full-chart-card">
+
+                    <div class="card-header">
+
+                        <div>
+                            <h3>Sales by Product Line</h3>
+
+                            <p>
+                                Comparison of all six product categories
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="chart-wrapper tall-chart">
+                        <canvas id="productBarChart"></canvas>
+                    </div>
+
+                </div>
+
+
+                <div class="product-grid">
+
+
+                    <div class="product-card leader">
+
+                        <span class="product-status">
+                            LEADING
+                        </span>
+
+                        <h3>Food & Beverages</h3>
+
+                        <strong>$56,144.84</strong>
+
+                        <p>
+                            Highest sales and highest category rating
+                            at 7.11.
+                        </p>
+
+                    </div>
+
+
+                    <div class="product-card">
+
+                        <span class="product-status">
+                            STRONG BASKET
+                        </span>
+
+                        <h3>Sports & Travel</h3>
+
+                        <strong>$55,122.83</strong>
+
+                        <p>
+                            Strong average order value of $332.07.
+                        </p>
+
+                    </div>
+
+
+                    <div class="product-card">
+
+                        <span class="product-status">
+                            OPPORTUNITY
+                        </span>
+
+                        <h3>Health & Beauty</h3>
+
+                        <strong>$49,193.74</strong>
+
+                        <p>
+                            Lowest sales line, but rating remains
+                            healthy at 7.00.
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+
+                <div class="recommendation-box">
+
+                    <div class="recommendation-icon">
+                        ✓
+                    </div>
+
+                    <div>
+
+                        <strong>Management recommendation</strong>
+
+                        <p>
+                            Protect Food & Beverages rather than
+                            automatically cutting lower-sales categories.
+                            Health & Beauty should first be investigated
+                            for stock, assortment, pricing and promotion.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 BRANCHES
+            ================================================== -->
+
+            <section
+                class="page-section"
+                id="branches"
+            >
+
+                <div class="page-heading">
+
+                    <div>
+                        <span class="eyebrow">LOCATIONS</span>
+
+                        <h1>Branch Performance</h1>
+
+                        <p>
+                            Compare branches and identify the strongest
+                            operating model.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="card full-chart-card">
+
+                    <div class="card-header">
+
+                        <div>
+                            <h3>Branch Sales</h3>
+                            <p>Sales across the three locations</p>
+                        </div>
+
+                    </div>
+
+                    <div class="chart-wrapper tall-chart">
+                        <canvas id="branchBarChart"></canvas>
+                    </div>
+
+                </div>
+
+
+                <div class="branch-grid">
+
+
+                    <div class="branch-card benchmark">
+
+                        <div class="branch-top">
+
+                            <div>
+                                <span class="branch-label">
+                                    BENCHMARK
+                                </span>
+
+                                <h3>Naypyitaw</h3>
+                            </div>
+
+                            <span class="branch-medal">★</span>
+
+                        </div>
+
+                        <strong>$110,568.71</strong>
+
+                        <div class="branch-stats">
+
+                            <span>
+                                <small>Orders</small>
+                                328
+                            </span>
+
+                            <span>
+                                <small>Avg. Order</small>
+                                $337.10
+                            </span>
+
+                            <span>
+                                <small>Rating</small>
+                                7.07
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="branch-card">
+
+                        <div class="branch-top">
+
+                            <div>
+                                <span class="branch-label">
+                                    IMPROVEMENT
+                                </span>
+
+                                <h3>Yangon</h3>
+                            </div>
+
+                        </div>
+
+                        <strong>$106,200.37</strong>
+
+                        <div class="branch-stats">
+
+                            <span>
+                                <small>Orders</small>
+                                340
+                            </span>
+
+                            <span>
+                                <small>Avg. Order</small>
+                                $312.35
+                            </span>
+
+                            <span>
+                                <small>Rating</small>
+                                7.03
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="branch-card">
+
+                        <div class="branch-top">
+
+                            <div>
+                                <span class="branch-label">
+                                    SERVICE WATCH
+                                </span>
+
+                                <h3>Mandalay</h3>
+                            </div>
+
+                        </div>
+
+                        <strong>$106,197.67</strong>
+
+                        <div class="branch-stats">
+
+                            <span>
+                                <small>Orders</small>
+                                332
+                            </span>
+
+                            <span>
+                                <small>Avg. Order</small>
+                                $319.87
+                            </span>
+
+                            <span>
+                                <small>Rating</small>
+                                6.82
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+
+                <div class="recommendation-box">
+
+                    <div class="recommendation-icon">
+                        ★
+                    </div>
+
+                    <div>
+
+                        <strong>Learn from the benchmark</strong>
+
+                        <p>
+                            Naypyitaw leads total sales, average order
+                            value and rating. Management should study
+                            what is working there and test whether those
+                            practices can be transferred to the other
+                            branches.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 CUSTOMERS
+            ================================================== -->
+
+            <section
+                class="page-section"
+                id="customers"
+            >
+
+                <div class="page-heading">
+
+                    <div>
+                        <span class="eyebrow">CUSTOMER BEHAVIOR</span>
+
+                        <h1>Customer Insights</h1>
+
+                        <p>
+                            Understand customer type and payment behavior.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="dashboard-grid two-columns">
+
+
+                    <div class="card">
+
+                        <div class="card-header">
+
+                            <div>
+                                <h3>Member vs Normal</h3>
+
+                                <p>Sales comparison</p>
+                            </div>
+
+                        </div>
+
+                        <div class="chart-wrapper medium-chart">
+                            <canvas id="customerChart"></canvas>
+                        </div>
+
+                    </div>
+
+
+                    <div class="card customer-summary">
+
+                        <div class="card-header">
+
+                            <div>
+                                <h3>Average Order Value</h3>
+
+                                <p>Customer type comparison</p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="customer-row">
+
+                            <div>
+                                <span class="customer-dot member"></span>
+                                Member
+                            </div>
+
+                            <strong>$327.79</strong>
+
+                        </div>
+
+
+                        <div class="customer-row">
+
+                            <div>
+                                <span class="customer-dot normal"></span>
+                                Normal
+                            </div>
+
+                            <strong>$318.12</strong>
+
+                        </div>
+
+
+                        <div class="customer-message">
+
+                            Members generate a slightly higher
+                            average basket. Useful membership benefits,
+                            bundles and cross-selling could help increase
+                            customer value.
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="card full-chart-card">
+
+                    <div class="card-header">
+
+                        <div>
+                            <h3>Payment Methods</h3>
+
+                            <p>
+                                Payment methods are diversified across
+                                the business.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="chart-wrapper medium-chart">
+                        <canvas id="paymentChart"></canvas>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 PROFITABILITY
+            ================================================== -->
+
+            <section
+                class="page-section"
+                id="profitability"
+            >
+
+                <div class="page-heading">
+
+                    <div>
+                        <span class="eyebrow">FINANCIAL VIEW</span>
+
+                        <h1>Profitability</h1>
+
+                        <p>
+                            Review sales against recorded gross income.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="kpi-grid three-kpis">
+
+
+                    <div class="kpi-card">
+
+                        <div class="kpi-header">
+                            <span>Total Sales</span>
+                            <div class="kpi-icon">↗</div>
+                        </div>
+
+                        <h2>$322,966.75</h2>
+
+                        <span class="kpi-note">
+                            Revenue generated
+                        </span>
+
+                    </div>
+
+
+                    <div class="kpi-card">
+
+                        <div class="kpi-header">
+                            <span>Gross Income</span>
+                            <div class="kpi-icon">◆</div>
+                        </div>
+
+                        <h2>$15,379.37</h2>
+
+                        <span class="kpi-note">
+                            Recorded gross income
+                        </span>
+
+                    </div>
+
+
+                    <div class="kpi-card">
+
+                        <div class="kpi-header">
+                            <span>Gross Margin</span>
+                            <div class="kpi-icon">%</div>
+                        </div>
+
+                        <h2>4.76%</h2>
+
+                        <span class="kpi-note">
+                            Based on dashboard data
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+
+                <div class="card full-chart-card">
+
+                    <div class="card-header">
+
+                        <div>
+                            <h3>Sales vs Gross Income</h3>
+
+                            <p>
+                                Monthly comparison
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="chart-wrapper tall-chart">
+                        <canvas id="incomeChart"></canvas>
+                    </div>
+
+                </div>
+
+
+                <div class="note-card">
+
+                    <strong>Important terminology</strong>
+
+                    <p>
+                        The dashboard uses the field name
+                        <strong>gross income</strong>. This should not
+                        be described as net profit. The recorded gross
+                        margin in the dataset is approximately 4.76%.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 INSIGHTS
+            ================================================== -->
+
+            <section
+                class="page-section"
+                id="insights"
+            >
+
+                <div class="page-heading">
+
+                    <div>
+                        <span class="eyebrow">DECISION SUPPORT</span>
+
+                        <h1>Business Insights</h1>
+
+                        <p>
+                            What management should prefer — and avoid.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="insight-grid">
+
+
+                    <div class="insight-panel prefer">
+
+                        <div class="panel-heading">
+
+                            <span>✓</span>
+
+                            <div>
+                                <h3>Prefer</h3>
+                                <p>Strategies supported by the data</p>
+                            </div>
+
+                        </div>
+
+
+                        <ul>
+
+                            <li>
+                                Protect Food & Beverages availability
+                                and service quality.
+                            </li>
+
+                            <li>
+                                Use Naypyitaw as a practical benchmark.
+                            </li>
+
+                            <li>
+                                Strengthen membership with bundles,
+                                rewards and cross-selling.
+                            </li>
+
+                            <li>
+                                Separate transaction growth from
+                                basket growth.
+                            </li>
+
+                            <li>
+                                Keep major payment methods available.
+                            </li>
+
+                            <li>
+                                Use targeted promotions rather than
+                                discounting everything.
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+
+                    <div class="insight-panel avoid">
+
+                        <div class="panel-heading">
+
+                            <span>!</span>
+
+                            <div>
+                                <h3>Avoid</h3>
+                                <p>Common management mistakes</p>
+                            </div>
+
+                        </div>
+
+
+                        <ul>
+
+                            <li>
+                                Do not cut Health & Beauty automatically.
+                            </li>
+
+                            <li>
+                                Do not assume every branch has the same
+                                problem.
+                            </li>
+
+                            <li>
+                                Do not judge performance from sales alone.
+                            </li>
+
+                            <li>
+                                Do not overreact to one weak month.
+                            </li>
+
+                            <li>
+                                Do not use blanket discounts without
+                                checking gross-income impact.
+                            </li>
+
+                            <li>
+                                Do not ignore customer ratings.
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+                </div>
+
+
+                <div class="priority-card">
+
+                    <span class="eyebrow">
+                        MANAGEMENT PRIORITY
+                    </span>
+
+                    <div class="priority-list">
+
+                        <div>
+                            <span>01</span>
+                            <strong>Stabilize demand</strong>
+                        </div>
+
+                        <div>
+                            <span>02</span>
+                            <strong>Improve basket size</strong>
+                        </div>
+
+                        <div>
+                            <span>03</span>
+                            <strong>Protect customer experience</strong>
+                        </div>
+
+                        <div>
+                            <span>04</span>
+                            <strong>Optimize investment</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 BUSINESS STORY
+            ================================================== -->
+
+            <section
+                class="page-section"
+                id="story"
+            >
+
+                <div class="page-heading">
+
+                    <div>
+                        <span class="eyebrow">CASE STUDY</span>
+
+                        <h1>The Business Story</h1>
+
+                        <p>
+                            From performance data to management decisions.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="story-hero">
+
+                    <span class="eyebrow">
+                        EXECUTIVE SUMMARY
+                    </span>
+
+                    <h2>
+                        A strong but uneven sales engine.
+                    </h2>
+
+                    <p>
+                        The business generated $322,966.75 in sales
+                        across 1,000 orders and 5,510 units. January
+                        was the strongest month, February exposed a
+                        significant weakness, and March demonstrated
+                        that the business could recover.
+                    </p>
+
+                </div>
+
+
+                <div class="story-grid">
+
+
+                    <article class="story-card">
+
+                        <span class="story-number">01</span>
+
+                        <h3>January — Strong Baseline</h3>
+
+                        <p>
+                            January led both sales and order volume.
+                            The business processed 352 orders with an
+                            average order value of approximately $330.37.
+                        </p>
+
+                    </article>
+
+
+                    <article class="story-card warning-story">
+
+                        <span class="story-number">02</span>
+
+                        <h3>February — Warning Signal</h3>
+
+                        <p>
+                            Sales dropped 16.4%. Orders fell from
+                            352 to 303 and units declined from 1,965
+                            to 1,654.
+                        </p>
+
+                    </article>
+
+
+                    <article class="story-card recovery-story">
+
+                        <span class="story-number">03</span>
+
+                        <h3>March — Recovery</h3>
+
+                        <p>
+                            Sales increased 12.6% from February and
+                            orders rose to 345. The recovery was mainly
+                            driven by transaction volume.
+                        </p>
+
+                    </article>
+
+
+                </div>
+
+
+                <div class="card action-plan">
+
+                    <div class="card-header">
+
+                        <div>
+                            <h3>30–60–90 Day Action Plan</h3>
+
+                            <p>
+                                Recommended management priorities
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="action-row">
+
+                        <div class="action-time">
+                            0–30
+                        </div>
+
+                        <div>
+
+                            <h4>Diagnose the weak areas</h4>
+
+                            <p>
+                                Investigate Branch A/C and the Home &
+                                Lifestyle / Sports & Travel declines
+                                during February. Audit stock-outs,
+                                assortment, pricing and local promotions.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="action-row">
+
+                        <div class="action-time">
+                            31–60
+                        </div>
+
+                        <div>
+
+                            <h4>Learn and test</h4>
+
+                            <p>
+                                Study Branch C and replicate successful
+                                practices where appropriate. Test
+                                member bundles and cross-selling offers.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="action-row">
+
+                        <div class="action-time">
+                            61–90
+                        </div>
+
+                        <div>
+
+                            <h4>Scale targeted recovery</h4>
+
+                            <p>
+                                Run targeted campaigns for weak
+                                branch/category combinations and make
+                                the KPI review a recurring management
+                                process.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="story-footer">
+
+                    <div>
+
+                        <h3>Ready to explore the original dashboard?</h3>
+
+                        <p>
+                            View the Power BI report for the interactive
+                            source analysis.
+                        </p>
+
+                    </div>
+
+                    <a
+                        href="https://app.powerbi.com/"
+                        target="_blank"
+                        class="primary-button"
+                    >
+                        Open Power BI ↗
+                    </a>
+
+                </div>
+
+            </section>
+
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- =========================================================
+     JAVASCRIPT LIBRARIES
+========================================================= -->
+
+<script src="script.js"></script>
+
+</body>
+</html>
